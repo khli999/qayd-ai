@@ -1,0 +1,6 @@
+{
+  "name": "qayd-ai",
+  "version": "1.0.0",
+  "description": "Qayd AI - Smart Lecture & Seminar Note-Taking PWA powered by Gemini",
+  "type": "module"
+}

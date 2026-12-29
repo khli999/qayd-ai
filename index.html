@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>قَيد AI — Qayd AI</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0c1220" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="قَيد AI" />
+  <link rel="apple-touch-icon" href="./icon-512.png" />
+  <link rel="icon" type="image/png" href="./icon-512.png" />
+  <style>
+    :root[data-theme="dark"] {
+      --bg: #0c1220;
+      --surface: #131c2e;
+      --surface-2: #1c2840;
+      --border: #263552;
+      --text: #f3f4f6;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    :root[data-theme="paper"] {
+      --bg: #f6f1e7;
+      --surface: #fffdf8;
+      --surface-2: #efe7d8;
+      --border: #dfd3be;
+      --text: #1f242d;
+      --muted: #645c4f;
+      --accent: #b45309;
+      --accent-soft: rgba(180, 83, 9, 0.12);
+      --blue: #0369a1;
+      --blue-soft: rgba(3, 105, 161, 0.11);
+      --green: #047857;
+      --green-soft: rgba(4, 120, 87, 0.11);
+      --purple: #6d28d9;
+      --purple-soft: rgba(109, 40, 217, 0.11);
+      --rose: #be123c;
+      --rose-soft: rgba(190, 18, 60, 0.11);
+      --shadow: 0 8px 24px rgba(80, 62, 34, 0.08);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding-bottom: 80px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1c2840, #0c1220);
+      border: 1.5px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: #fbbf24;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.2);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+    .dot.offline { background: var(--accent); }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+    button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0c1220;
+      border: none;
+    }
+
+    .btn-danger {
+      background: var(--rose-soft);
+      color: var(--rose);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.75rem;
+      border-radius: 8px;
+    }
+
+    /* Capture Hub */
+    .hub-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .hub-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .mode-tab {
+      padding: 7px 13px;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .mode-tab.active {
+      background: var(--surface-2);
+      color: var(--accent);
+    }
+
+    input[type="text"], textarea, select {
+      font-family: inherit;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 0.92rem;
+      outline: none;
+      width: 100%;
+    }
+
+    input[type="text"]:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    .title-hint-row {
+      margin-bottom: 12px;
+    }
+
+    /* Recorder panel */
+    .recorder-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 14px;
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .rec-timer {
+      font-size: 1.7rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+
+    .wave-bars {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 28px;
+    }
+
+    .wave-bar {
+      width: 4px;
+      height: 8px;
+      border-radius: 4px;
+      background: var(--accent);
+      opacity: 0.35;
+      transition: height 0.12s ease;
+    }
+
+    .recording .wave-bar {
+      opacity: 1;
+      animation: pulseBar 0.7s infinite ease-in-out alternate;
+    }
+    .recording .wave-bar:nth-child(2n) { animation-delay: 0.15s; }
+    .recording .wave-bar:nth-child(3n) { animation-delay: 0.3s; }
+
+    @keyframes pulseBar {
+      from { height: 6px; }
+      to { height: 28px; }
+    }
+
+    .rec-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .upload-zone {
+      padding: 24px 16px;
+      background: var(--bg);
+      border: 1.5px dashed var(--border);
+      border-radius: 14px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .upload-zone:hover { border-color: var(--accent); }
+
+    .text-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .error-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      background: var(--rose-soft);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      color: var(--rose);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .loading-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--accent);
+      font-size: 0.86rem;
+      font-weight: 700;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid currentColor;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Active Lecture Header */
+    .lecture-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .lecture-header h2 {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+    }
+
+    .lecture-summary {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Navigation Views */
+    .view-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Note Cards */
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .note-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .note-card[data-type="idea"] { border-inline-start-color: var(--accent); }
+    .note-card[data-type="quote"] { border-inline-start-color: var(--purple); }
+    .note-card[data-type="question"] { border-inline-start-color: var(--blue); }
+    .note-card[data-type="action"] { border-inline-start-color: var(--green); }
+    .note-card[data-type="ref"] { border-inline-start-color: var(--rose); }
+
+    .note-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+    }
+
+    .type-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      background: var(--surface-2);
+    }
+
+    .time-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .note-text {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+
+    .note-detail {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Manual Add Bar */
+    .manual-add {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px;
+      border-radius: 14px;
+    }
+
+    .manual-add select { width: auto; min-width: 120px; padding: 8px 10px; font-size: 0.84rem; }
+    .manual-add input { flex: 1; min-width: 180px; padding: 8px 12px; font-size: 0.86rem; }
+
+    /* Archive List */
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 12px;
+    }
+
+    .archive-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .archive-item.active { border-color: var(--accent); }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      font-size: 0.9rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--green);
+      color: #052e16;
+      font-weight: 800;
+      padding: 10px 20px;
+      border-radius: 999px;
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      z-index: 1000;
+      font-size: 0.85rem;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    @media print {
+      header, .hub-card, .view-bar, .manual-add, .no-print { display: none !important; }
+      body { background: #fff !important; color: #111 !important; }
+      .note-card, .lecture-header { border: 1px solid #ccc !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">✒️</div>
+        <div>
+          <h1 id="appTitle">قَيد AI — Qayd AI</h1>
+          <p id="appSub">دفتر الندوات والمحاضرات بالذكاء الاصطناعي</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="pill">
+          <span class="dot" id="netDot"></span>
+          <span id="netLabel">متصل</span>
+        </span>
+        <button class="btn" id="themeBtn" type="button">☀️ ورق أكاديمي</button>
+        <button class="btn" id="langBtn" type="button">FR</button>
+        <button class="btn btn-primary" id="installBtn" type="button" style="display:none;">📲 تثبيت</button>
+      </div>
+    </header>
+
+    <!-- AI Capture Hub -->
+    <section class="hub-card">
+      <div class="hub-top">
+        <div class="mode-tabs">
+          <button class="mode-tab active" data-mode="mic" id="mTabMic">🎙️ تسجيل مباشر</button>
+          <button class="mode-tab" data-mode="upload" id="mTabUpload">🎧 رفع صوت</button>
+          <button class="mode-tab" data-mode="text" id="mTabText">📝 نص / تفريغ</button>
+        </div>
+        <button class="btn btn-sm" id="newSessionBtn" type="button">+ ندوة جديدة</button>
+      </div>
+
+      <div class="title-hint-row">
+        <input type="text" id="titleHint" placeholder="عنوان الندوة أو اسم المحاضر (اختياري)..." />
+      </div>
+
+      <!-- Mode 1: Microphone -->
+      <div id="panelMic" class="recorder-box">
+        <div class="rec-timer" id="recTimer">00:00</div>
+        <div class="wave-bars" id="waveBars">
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+        </div>
+        <div class="rec-controls">
+          <button class="btn btn-primary" id="startRecBtn" type="button">🎙️ ابدأ التسجيل</button>
+          <button class="btn btn-danger" id="stopRecBtn" type="button" style="display:none;">⏹ إيقاف وتحليل بالـ AI</button>
+        </div>
+        <small id="micHint" style="color:var(--muted);font-size:0.76rem;">جودة صوت مضغوطة (32kbps) لتسجيل حتى 10 دقائق بسهولة.</small>
+      </div>
+
+      <!-- Mode 2: Audio File Upload -->
+      <div id="panelUpload" style="display:none;">
+        <div class="upload-zone" id="uploadZone">
+          <div style="font-size:1.6rem;margin-bottom:6px;">🎧</div>
+          <div id="uploadLabel" style="font-weight:700;">اضغط لاختيار ملف صوتي (MP3, M4A, WAV, OGG, WebM)</div>
+          <div id="uploadSub" style="font-size:0.78rem;color:var(--muted);margin-top:4px;">الحد الأقصى 3.2 MB للمعالجة السريعة على الخطة المجانية</div>
+          <input type="file" id="audioFileInput" accept="audio/*" style="display:none;" />
+        </div>
+        <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span id="selectedFileName" style="font-size:0.82rem;color:var(--muted);"></span>
+          <button class="btn btn-primary" id="analyzeUploadBtn" type="button" disabled>✨ تحليل الملف بالذكاء الاصطناعي</button>
+        </div>
+      </div>
+
+      <!-- Mode 3: Text / Transcript -->
+      <div id="panelText" style="display:none;">
+        <textarea id="transcriptInput" rows="5" placeholder="الصق هنا نص المحاضرة أو التفريغ الصوتي أو ملاحظاتك الخام..."></textarea>
+        <div class="text-actions">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-sm" id="demoArBtn" type="button">⚡ تجربة محاضرة عربية</button>
+            <button class="btn btn-sm" id="demoFrBtn" type="button">⚡ Démo conférence FR</button>
+          </div>
+          <button class="btn btn-primary" id="analyzeTextBtn" type="button">✨ تحليل بالذكاء الاصطناعي</button>
+        </div>
+      </div>
+
+      <div class="loading-banner" id="loadingBanner">
+        <div class="spinner"></div>
+        <span id="loadingText">جاري تحليل المحاضرة واستخراج البطاقات عبر Gemini AI...</span>
+      </div>
+      <div class="error-banner" id="errorBanner"></div>
+    </section>
+
+    <!-- Active Lecture Summary Banner -->
+    <section class="lecture-header" id="lectureHeader" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+        <div>
+          <h2 id="lecTitle"></h2>
+          <div id="lecMeta" style="font-size:0.78rem;color:var(--accent);font-weight:700;margin-bottom:6px;"></div>
+        </div>
+        <div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-sm" id="copyBtn" type="button">📋 نسخ الخلاصة</button>
+          <button class="btn btn-sm" id="exportMdBtn" type="button">⬇ Markdown</button>
+          <button class="btn btn-sm" id="printBtn" type="button">🖨️ PDF</button>
+        </div>
+      </div>
+      <p class="lecture-summary" id="lecSummary"></p>
+    </section>
+
+    <!-- Main View Tabs -->
+    <div class="view-bar">
+      <div class="mode-tabs">
+        <button class="mode-tab active" data-view="timeline" id="vTimeline">البث الزمني</button>
+        <button class="mode-tab" data-view="qa" id="vQA">وضع الأسئلة (Q&A)</button>
+        <button class="mode-tab" data-view="archive" id="vArchive">الأرشيف</button>
+      </div>
+      <div class="filter-pills" id="filterPills">
+        <button class="chip active" data-filter="all" id="fAll">الكل</button>
+        <button class="chip" data-filter="idea" id="fIdea">💡 أفكار</button>
+        <button class="chip" data-filter="quote" id="fQuote">💬 اقتباسات</button>
+        <button class="chip" data-filter="question" id="fQuestion">❓ أسئلة</button>
+        <button class="chip" data-filter="action" id="fAction">✅ تطبيق</button>
+        <button class="chip" data-filter="ref" id="fRef">📚 مراجع</button>
+      </div>
+    </div>
+
+    <!-- Manual Quick Note Add -->
+    <form class="manual-add" id="manualForm" style="display:none;">
+      <select id="manualType">
+        <option value="idea">💡 فكرة جوهرية</option>
+        <option value="quote">💬 اقتباس</option>
+        <option value="question">❓ سؤال للنقاش</option>
+        <option value="action">✅ خطوة عملية</option>
+        <option value="ref">📚 مرجع / كتاب</option>
+      </select>
+      <input type="text" id="manualText" placeholder="أضف ملاحظة يدوية سريعة..." required />
+      <button class="btn btn-primary btn-sm" type="submit" id="manualAddBtn">+ إضافة</button>
+    </form>
+
+    <!-- Main Content -->
+    <main id="mainView"></main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    const I18N = {
+      ar: {
+        dir: 'rtl',
+        appTitle: 'قَيد AI — Qayd AI',
+        appSub: 'دفتر الندوات والمحاضرات بالذكاء الاصطناعي',
+        online: 'متصل',
+        offline: 'وضع الأوفلاين',
+        themePaper: '☀️ ورق أكاديمي',
+        themeDark: '🌙 وضع القاعة',
+        langToggle: 'FR',
+        install: '📲 تثبيت',
+        mMic: '🎙️ تسجيل مباشر',
+        mUpload: '🎧 رفع صوت',
+        mText: '📝 نص / تفريغ',
+        newSession: '+ ندوة جديدة',
+        titleHintPh: 'عنوان الندوة أو اسم المحاضر (اختياري)...',
+        startRec: '🎙️ ابدأ التسجيل',
+        stopRec: '⏹ إيقاف وتحليل بالـ AI',
+        micHint: 'جودة صوت مضغوطة (32kbps) لتسجيل حتى 10 دقائق بسهولة.',
+        uploadLabel: 'اضغط لاختيار ملف صوتي (MP3, M4A, WAV, OGG, WebM)',
+        uploadSub: 'الحد الأقصى 3.2 MB للمعالجة السريعة على الخطة المجانية',
+        analyzeUpload: '✨ تحليل الملف بالذكاء الاصطناعي',
+        transcriptPh: 'الصق هنا نص المحاضرة أو التفريغ الصوتي أو ملاحظاتك الخام...',
+        analyzeText: '✨ تحليل بالذكاء الاصطناعي',
+        loading: 'جاري تحليل المحاضرة واستخراج البطاقات عبر Gemini AI...',
+        vTimeline: 'البث الزمني',
+        vQA: 'وضع الأسئلة (Q&A)',
+        vArchive: 'الأرشيف',
+        copy: '📋 نسخ الخلاصة',
+        manualPh: 'أضف ملاحظة يدوية سريعة...',
+        manualAdd: '+ إضافة',
+        types: {
+          all: 'الكل',
+          idea: '💡 فكرة جوهرية',
+          quote: '💬 اقتباس',
+          question: '❓ سؤال للنقاش',
+          action: '✅ تطبيق عملي',
+          ref: '📚 مرجع / كتاب'
+        },
+        emptyTimeline: 'ابدأ بتسجيل محاضرة أو رفع ملف صوتي أو جرب «تجربة محاضرة عربية» في تبويب النص.',
+        emptyQA: 'لا توجد أسئلة Q&A بعد في هذه المحاضرة.',
+        emptyArchive: 'الأرشيف فارغ حالياً — كل محاضرة تحللها تُحفظ تلقائياً هنا أوفلاين.',
+        copied: 'تم نسخ الخلاصة بنجاح ✓',
+        analyzed: 'تم تحليل المحاضرة وحفظها بنجاح ✓',
+        fileTooBig: 'حجم الملف يتجاوز 3.2 MB. قصّر المقطع أو استخدم التسجيل المباشر أو لصق النص.',
+        micDenied: 'تعذر الوصول إلى الميكروفون. تأكد من منح الصلاحية للمتصفح.',
+        offlineApiErr: 'التحليل بالذكاء الاصطناعي يحتاج اتصالاً بالإنترنت. يمكنك تصفح أرشيفك أوفلاين.',
+        cardsCount: (n) => `${n} بطاقة`,
+        delete: 'حذف'
+      },
+      fr: {
+        dir: 'ltr',
+        appTitle: 'Qayd AI — قَيد AI',
+        appSub: 'Carnet de conférences propulsé par l’IA',
+        online: 'En ligne',
+        offline: 'Hors-ligne',
+        themePaper: '☀️ Papier académique',
+        themeDark: '🌙 Mode salle',
+        langToggle: 'عربي',
+        install: '📲 Installer',
+        mMic: '🎙️ Enregistrement',
+        mUpload: '🎧 Fichier audio',
+        mText: '📝 Texte / Transcript',
+        newSession: '+ Nouvelle session',
+        titleHintPh: 'Titre de la conférence ou intervenant (optionnel)...',
+        startRec: '🎙️ Démarrer',
+        stopRec: '⏹ Arrêter & Analyser IA',
+        micHint: 'Audio compressé (32kbps) pour enregistrer jusqu’à 10 min facilement.',
+        uploadLabel: 'Cliquez pour choisir un fichier audio (MP3, M4A, WAV, WebM)',
+        uploadSub: 'Taille max 3.2 Mo pour un traitement rapide sur le plan gratuit',
+        analyzeUpload: '✨ Analyser l’audio par IA',
+        transcriptPh: 'Collez ici le texte ou la transcription de la conférence...',
+        analyzeText: '✨ Analyser par IA',
+        loading: 'Analyse de la conférence et structuration via Gemini AI...',
+        vTimeline: 'Chronologie',
+        vQA: 'Questions (Q&A)',
+        vArchive: 'Archives',
+        copy: '📋 Copier le résumé',
+        manualPh: 'Ajouter une note manuelle rapide...',
+        manualAdd: '+ Ajouter',
+        types: {
+          all: 'Tout',
+          idea: '💡 Idée clé',
+          quote: '💬 Citation',
+          question: '❓ Question Q&A',
+          action: '✅ Action',
+          ref: '📚 Référence'
+        },
+        emptyTimeline: 'Enregistrez une conférence, importez un audio ou cliquez sur « Démo conférence FR ».',
+        emptyQA: 'Aucune question Q&A enregistrée pour cette session.',
+        emptyArchive: 'Vos archives sont vides — chaque analyse est sauvegardée ici hors-ligne.',
+        copied: 'Résumé copié avec succès ✓',
+        analyzed: 'Conférence analysée et sauvegardée ✓',
+        fileTooBig: 'Le fichier dépasse 3.2 Mo. Utilisez un extrait plus court ou l’enregistrement direct.',
+        micDenied: 'Accès au microphone refusé. Vérifiez les autorisations du navigateur.',
+        offlineApiErr: 'L’analyse IA nécessite une connexion Internet. Vos archives restent accessibles hors-ligne.',
+        cardsCount: (n) => `${n} cartes`,
+        delete: 'Supprimer'
+      }
+    };
+
+    const DEMO_TEXTS = {
+      ar: `في هذه الندوة حول مستقبل المنتجات الرقمية الصغيرة (Micro-SaaS) في العالم العربي، أكد الأستاذ كريم أن الخطأ الأكبر الذي يقع فيه المطورون هو بناء تطبيقات عامة تنافس عمالقة مثل Notion أو Google Notes بدلاً من حل مشكلة دقيقة ومؤلمة. قال حرفياً: "المستخدم لا يدفع مقابل المكان الذي يكتب فيه، بل يدفع مقابل الوقت الذي توفره له والنتيجة التي يعجز عن إنتاجها بمفرده". وأشار إلى كتاب "The Mom Test" لروب فيتزباتريك كمرجع أساسي لاختبار الأفكار قبل كتابة سطر كود واحد. كما أوصى بالبدء بمنتج واحد يركز على الذكاء الاصطناعي التطبيقي، مثل تحويل المحاضرات الصوتية إلى بطاقات معرفة منظمة، مع تسعير بسيط بـ 9 دولارات شهرياً واستهداف السوق العالمي عبر محتوى قصير يوضح القيمة في 30 ثانية.`,
+      fr: `Lors de cette conférence sur l’apprentissage actif et la prise de notes à l’ère de l’IA, la professeure Claire Moreau a expliqué que la prise de notes linéaire passive fait perdre jusqu’à 70% de la rétention après 48 heures. Elle a cité : « Prendre des notes ne sert pas à archiver la parole d’un autre, mais à structurer sa propre pensée ». Elle recommande la méthode des cartes atomiques inspirée du livre « How to Take Smart Notes » de Sönke Ahrens : séparer immédiatement les idées clés, les citations exactes, les références bibliographiques et les questions à poser lors de la session Q&A. Action concrète : relire ses 3 meilleures cartes dans les 24 heures suivant la conférence.`
+    };
+
+    // State
+    let lang = 'ar';
+    let theme = 'dark';
+    try {
+      lang = localStorage.getItem('qayd_lang') || 'ar';
+      theme = localStorage.getItem('qayd_theme') || 'dark';
+    } catch {}
+    let inputMode = 'mic';
+    let currentView = 'timeline';
+    let activeFilter = 'all';
+    let sessions = [];
+    let activeSessionId = null;
+    let selectedAudioFile = null;
+    let deferredPrompt = null;
+
+    // Recorder state
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let recInterval = null;
+    let recSeconds = 0;
+
+    // IndexedDB
+    const DB_NAME = 'QaydAIDB';
+    const STORE = 'sessions';
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) return reject(new Error('No IDB'));
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE)) {
+            db.createObjectStore(STORE, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function loadSessions() {
+      try {
+        const db = await openDB();
+        sessions = await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE, 'readonly');
+          const req = tx.objectStore(STORE).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+      } catch {
+        try { sessions = JSON.parse(localStorage.getItem('qayd_sessions_fb') || '[]'); } catch { sessions = []; }
+      }
+      sessions.sort((a, b) => b.createdAt - a.createdAt);
+      if (!activeSessionId && sessions.length) activeSessionId = sessions[0].id;
+      render();
+    }
+
+    async function saveSession(session) {
+      try {
+        const db = await openDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE, 'readwrite');
+          tx.objectStore(STORE).put(session);
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch {
+        try { localStorage.setItem('qayd_sessions_fb', JSON.stringify(sessions)); } catch {}
+      }
+    }
+
+    async function deleteSessionDB(id) {
+      try {
+        const db = await openDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE, 'readwrite');
+          tx.objectStore(STORE).delete(id);
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch {
+        try { localStorage.setItem('qayd_sessions_fb', JSON.stringify(sessions)); } catch {}
+      }
+    }
+
+    const $ = (id) => document.getElementById(id);
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    function showError(msg) {
+      const el = $('errorBanner');
+      if (!msg) { el.style.display = 'none'; return; }
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+
+    function setLoading(on) {
+      $('loadingBanner').style.display = on ? 'flex' : 'none';
+      $('analyzeTextBtn').disabled = on;
+      $('analyzeUploadBtn').disabled = on || !selectedAudioFile;
+      $('startRecBtn').disabled = on;
+    }
+
+    function getActiveSession() {
+      return sessions.find(s => s.id === activeSessionId) || null;
+    }
+
+    function updateNetUI() {
+      const t = I18N[lang];
+      const online = navigator.onLine;
+      $('netDot').classList.toggle('offline', !online);
+      $('netLabel').textContent = online ? t.online : t.offline;
+    }
+
+    function applyThemeAndLang() {
+      const t = I18N[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+      document.documentElement.setAttribute('data-theme', theme);
+      $('appTitle').textContent = t.appTitle;
+      $('appSub').textContent = t.appSub;
+      $('themeBtn').textContent = theme === 'dark' ? t.themePaper : t.themeDark;
+      $('langBtn').textContent = t.langToggle;
+      $('installBtn').textContent = t.install;
+      $('mTabMic').textContent = t.mMic;
+      $('mTabUpload').textContent = t.mUpload;
+      $('mTabText').textContent = t.mText;
+      $('newSessionBtn').textContent = t.newSession;
+      $('titleHint').placeholder = t.titleHintPh;
+      $('startRecBtn').textContent = t.startRec;
+      $('stopRecBtn').textContent = t.stopRec;
+      $('micHint').textContent = t.micHint;
+      $('uploadLabel').textContent = t.uploadLabel;
+      $('uploadSub').textContent = t.uploadSub;
+      $('analyzeUploadBtn').textContent = t.analyzeUpload;
+      $('transcriptInput').placeholder = t.transcriptPh;
+      $('analyzeTextBtn').textContent = t.analyzeText;
+      $('loadingText').textContent = t.loading;
+      $('vTimeline').textContent = t.vTimeline;
+      $('vQA').textContent = t.vQA;
+      $('vArchive').textContent = t.vArchive;
+      $('copyBtn').textContent = t.copy;
+      $('manualText').placeholder = t.manualPh;
+      $('manualAddBtn').textContent = t.manualAdd;
+      $('fAll').textContent = t.types.all;
+      $('fIdea').textContent = t.types.idea;
+      $('fQuote').textContent = t.types.quote;
+      $('fQuestion').textContent = t.types.question;
+      $('fAction').textContent = t.types.action;
+      $('fRef').textContent = t.types.ref;
+
+      const mSel = $('manualType');
+      Array.from(mSel.options).forEach(o => o.textContent = t.types[o.value]);
+
+      updateNetUI();
+      render();
+    }
+
+    // Core Backend Call (/api/analyze)
+    async function callAnalyzeAPI(payload) {
+      const t = I18N[lang];
+      showError('');
+      if (!navigator.onLine) {
+        showError(t.offlineApiErr);
+        return;
+      }
+      setLoading(true);
+      try {
+        const res = await fetch('/api/analyze', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ...payload,
+            lang,
+            titleHint: $('titleHint').value.trim()
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || `HTTP ${res.status}`);
+        }
+
+        const newSession = {
+          id: 'qayd_' + Date.now(),
+          title: data.title || $('titleHint').value.trim() || (lang === 'ar' ? 'محاضرة جديدة' : 'Nouvelle conférence'),
+          speaker: data.speaker || '',
+          summary: data.summary || '',
+          cards: (data.cards || []).map((c, idx) => ({
+            id: 'c_' + Date.now() + '_' + idx,
+            time: c.time || '00:00',
+            type: ['idea','quote','question','action','ref'].includes(c.type) ? c.type : 'idea',
+            text: c.text || '',
+            detail: c.detail || ''
+          })),
+          createdAt: Date.now()
+        };
+
+        sessions.unshift(newSession);
+        activeSessionId = newSession.id;
+        await saveSession(newSession);
+        currentView = 'timeline';
+        updateViewTabs();
+        render();
+        showToast(t.analyzed);
+      } catch (err) {
+        showError(err.message || 'تعذر الاتصال بالخادم.');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const base64 = String(reader.result || '').split(',')[1];
+          resolve(base64);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    // Microphone Recording (Low bitrate 32kbps for Vercel 4.5MB safety)
+    $('startRecBtn').addEventListener('click', async () => {
+      showError('');
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
+          ? 'audio/webm;codecs=opus'
+          : (MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : 'audio/webm');
+
+        mediaRecorder = new MediaRecorder(stream, { mimeType, audioBitsPerSecond: 32000 });
+        audioChunks = [];
+        mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) audioChunks.push(e.data); };
+        mediaRecorder.onstop = async () => {
+          stream.getTracks().forEach(tr => tr.stop());
+          const blob = new Blob(audioChunks, { type: mimeType.split(';')[0] });
+          if (blob.size > 3.3 * 1024 * 1024) {
+            showError(I18N[lang].fileTooBig);
+            return;
+          }
+          const audioBase64 = await blobToBase64(blob);
+          await callAnalyzeAPI({ mode: 'audio', audioBase64, mimeType: blob.type || 'audio/webm' });
+        };
+
+        mediaRecorder.start();
+        recSeconds = 0;
+        $('recTimer').textContent = '00:00';
+        $('panelMic').classList.add('recording');
+        $('startRecBtn').style.display = 'none';
+        $('stopRecBtn').style.display = 'inline-flex';
+        recInterval = setInterval(() => {
+          recSeconds++;
+          const m = String(Math.floor(recSeconds / 60)).padStart(2, '0');
+          const s = String(recSeconds % 60).padStart(2, '0');
+          $('recTimer').textContent = `${m}:${s}`;
+        }, 1000);
+      } catch {
+        showError(I18N[lang].micDenied);
+      }
+    });
+
+    $('stopRecBtn').addEventListener('click', () => {
+      clearInterval(recInterval);
+      $('panelMic').classList.remove('recording');
+      $('startRecBtn').style.display = 'inline-flex';
+      $('stopRecBtn').style.display = 'none';
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+      }
+    });
+
+    // Audio Upload
+    $('uploadZone').addEventListener('click', () => $('audioFileInput').click());
+    $('audioFileInput').addEventListener('change', (e) => {
+      showError('');
+      const f = e.target.files[0];
+      if (!f) return;
+      if (f.size > 3.3 * 1024 * 1024) {
+        selectedAudioFile = null;
+        $('selectedFileName').textContent = '';
+        $('analyzeUploadBtn').disabled = true;
+        showError(I18N[lang].fileTooBig);
+        return;
+      }
+      selectedAudioFile = f;
+      $('selectedFileName').textContent = `📎 ${f.name} (${(f.size / (1024*1024)).toFixed(2)} MB)`;
+      $('analyzeUploadBtn').disabled = false;
+    });
+
+    $('analyzeUploadBtn').addEventListener('click', async () => {
+      if (!selectedAudioFile) return;
+      const audioBase64 = await blobToBase64(selectedAudioFile);
+      await callAnalyzeAPI({
+        mode: 'audio',
+        audioBase64,
+        mimeType: selectedAudioFile.type || 'audio/mpeg'
+      });
+    });
+
+    // Text Analysis & Demos
+    $('demoArBtn').addEventListener('click', () => { $('transcriptInput').value = DEMO_TEXTS.ar; });
+    $('demoFrBtn').addEventListener('click', () => { $('transcriptInput').value = DEMO_TEXTS.fr; });
+    $('analyzeTextBtn').addEventListener('click', async () => {
+      const txt = $('transcriptInput').value.trim();
+      if (!txt) return;
+      await callAnalyzeAPI({ mode: 'text', text: txt });
+    });
+
+    // Manual Note Add
+    $('manualForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const s = getActiveSession();
+      const txt = $('manualText').value.trim();
+      if (!s || !txt) return;
+      s.cards.unshift({
+        id: 'c_' + Date.now(),
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        type: $('manualType').value,
+        text: txt,
+        detail: ''
+      });
+      await saveSession(s);
+      $('manualText').value = '';
+      render();
+    });
+
+    window.deleteCard = async (cardId) => {
+      const s = getActiveSession();
+      if (!s) return;
+      s.cards = s.cards.filter(c => c.id !== cardId);
+      await saveSession(s);
+      render();
+    };
+
+    window.selectSession = (id) => {
+      activeSessionId = id;
+      currentView = 'timeline';
+      updateViewTabs();
+      render();
+    };
+
+    window.deleteSession = async (ev, id) => {
+      ev.stopPropagation();
+      sessions = sessions.filter(s => s.id !== id);
+      if (activeSessionId === id) activeSessionId = sessions[0]?.id || null;
+      await deleteSessionDB(id);
+      render();
+    };
+
+    function render() {
+      const t = I18N[lang];
+      const s = getActiveSession();
+
+      if (s && currentView !== 'archive') {
+        $('lectureHeader').style.display = 'block';
+        $('lecTitle').textContent = s.title;
+        $('lecMeta').textContent = [s.speaker, new Date(s.createdAt).toLocaleDateString(lang === 'ar' ? 'ar-MA' : 'fr-FR'), t.cardsCount(s.cards.length)].filter(Boolean).join(' • ');
+        $('lecSummary').textContent = s.summary;
+        $('manualForm').style.display = currentView === 'timeline' ? 'flex' : 'none';
+        $('filterPills').style.display = currentView === 'timeline' ? 'flex' : 'none';
+      } else {
+        $('lectureHeader').style.display = 'none';
+        $('manualForm').style.display = 'none';
+        $('filterPills').style.display = 'none';
+      }
+
+      const main = $('mainView');
+
+      if (currentView === 'archive') {
+        if (!sessions.length) {
+          main.innerHTML = `<div class="empty-state">${t.emptyArchive}</div>`;
+          return;
+        }
+        main.innerHTML = `<div class="archive-grid">${sessions.map(item => `
+          <div class="archive-item ${item.id === activeSessionId ? 'active' : ''}" onclick="selectSession('${item.id}')">
+            <div style="display:flex;justify-content:space-between;gap:8px;">
+              <strong>${escapeHtml(item.title)}</strong>
+              <button class="btn btn-sm" style="color:var(--rose);" onclick="deleteSession(event, '${item.id}')">✕</button>
+            </div>
+            <div style="font-size:0.8rem;color:var(--muted);">${escapeHtml((item.summary || '').slice(0, 110))}...</div>
+            <div style="font-size:0.74rem;color:var(--accent);font-weight:700;margin-top:auto;">
+              ${t.cardsCount(item.cards.length)} • ${new Date(item.createdAt).toLocaleDateString(lang === 'ar' ? 'ar-MA' : 'fr-FR')}
+            </div>
+          </div>
+        `).join('')}</div>`;
+        return;
+      }
+
+      if (!s) {
+        main.innerHTML = `<div class="empty-state">${t.emptyTimeline}</div>`;
+        return;
+      }
+
+      let cards = s.cards || [];
+      if (currentView === 'qa') {
+        cards = cards.filter(c => c.type === 'question');
+        if (!cards.length) {
+          main.innerHTML = `<div class="empty-state">${t.emptyQA}</div>`;
+          return;
+        }
+      } else if (activeFilter !== 'all') {
+        cards = cards.filter(c => c.type === activeFilter);
+      }
+
+      if (!cards.length) {
+        main.innerHTML = `<div class="empty-state">${t.emptyTimeline}</div>`;
+        return;
+      }
+
+      main.innerHTML = `<div class="notes-list">${cards.map(c => `
+        <article class="note-card" data-type="${c.type}">
+          <div class="note-meta">
+            <span class="type-badge">${t.types[c.type] || c.type}</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="time-badge">${escapeHtml(c.time)}</span>
+              <button class="btn btn-sm no-print" style="padding:2px 7px;color:var(--muted);" onclick="deleteCard('${c.id}')">✕</button>
+            </div>
+          </div>
+          <p class="note-text">${escapeHtml(c.text)}</p>
+          ${c.detail ? `<p class="note-detail">${escapeHtml(c.detail)}</p>` : ''}
+        </article>
+      `).join('')}</div>`;
+    }
+
+    // Tabs & Controls
+    function updateViewTabs() {
+      document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === currentView));
+    }
+
+    document.querySelectorAll('[data-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        inputMode = btn.dataset.mode;
+        document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b === btn));
+        $('panelMic').style.display = inputMode === 'mic' ? 'flex' : 'none';
+        $('panelUpload').style.display = inputMode === 'upload' ? 'block' : 'none';
+        $('panelText').style.display = inputMode === 'text' ? 'block' : 'none';
+        showError('');
+      });
+    });
+
+    document.querySelectorAll('[data-view]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentView = btn.dataset.view;
+        updateViewTabs();
+        render();
+      });
+    });
+
+    document.querySelectorAll('[data-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('active', b === btn));
+        render();
+      });
+    });
+
+    $('newSessionBtn').addEventListener('click', () => {
+      $('titleHint').value = '';
+      $('transcriptInput').value = '';
+      $('titleHint').focus();
+    });
+
+    $('themeBtn').addEventListener('click', () => {
+      theme = theme === 'dark' ? 'paper' : 'dark';
+      try { localStorage.setItem('qayd_theme', theme); } catch {}
+      applyThemeAndLang();
+    });
+
+    $('langBtn').addEventListener('click', () => {
+      lang = lang === 'ar' ? 'fr' : 'ar';
+      try { localStorage.setItem('qayd_lang', lang); } catch {}
+      applyThemeAndLang();
+    });
+
+    // Export & Copy
+    function buildMarkdown(s) {
+      const t = I18N[lang];
+      const lines = [`# ${s.title}`];
+      if (s.speaker) lines.push(`**Speaker:** ${s.speaker}`);
+      if (s.summary) lines.push(`\n> ${s.summary}\n`);
+      for (const c of s.cards) {
+        lines.push(`- **[${c.time}] ${t.types[c.type] || c.type}:** ${c.text}${c.detail ? `\n  *${c.detail}*` : ''}`);
+      }
+      return lines.join('\n');
+    }
+
+    $('copyBtn').addEventListener('click', async () => {
+      const s = getActiveSession();
+      if (!s) return;
+      try {
+        await navigator.clipboard.writeText(buildMarkdown(s));
+        showToast(I18N[lang].copied);
+      } catch {}
+    });
+
+    $('exportMdBtn').addEventListener('click', () => {
+      const s = getActiveSession();
+      if (!s) return;
+      const blob = new Blob([buildMarkdown(s)], { type: 'text/markdown' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `qayd-${s.id}.md`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    $('printBtn').addEventListener('click', () => window.print());
+
+    // PWA Install
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      $('installBtn').style.display = 'inline-flex';
+    });
+    $('installBtn').addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      $('installBtn').style.display = 'none';
+    });
+
+    window.addEventListener('online', updateNetUI);
+    window.addEventListener('offline', updateNetUI);
+
+    applyThemeAndLang();
+    loadSessions();
+  </script>
+</body>
+</html>
